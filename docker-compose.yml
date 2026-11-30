@@ -1,6 +1,6 @@
 services:
 
-   simple-vindecoder-server:
+   pc-simple-vindecoder-server:
       build: .
       restart: unless-stopped
       volumes:
@@ -19,7 +19,7 @@ services:
       networks:
          - internal_services
 
-   setup-vindecoder-server:
+   setup-simple-vindecoder-server:
       image: alpine
       volumes:
          - ./_cache_for_vindecoder.eu_/:/var/vindecoder.eu/cache/
