@@ -8,9 +8,6 @@
 # disable filename globbing
 set -f
 
-echo 'Content-type: content-type: application/json'
-echo
-
 #exec 2>&1
 env 1>&2
 
@@ -57,15 +54,18 @@ fi
 if ${_error_}
 then
     cat ${decoded_vin_stderr} 1>&2
+    echo 'Content-type: content-type: application/json'
+    echo 'Status: 500 Internal Server Error'
+    echo
+    echo '[]'
+    
 else
+    echo 'Content-type: content-type: application/json'
+    echo 'Status: 200 Success'
+    echo
     cat ${decoded_vin_stdout}
 fi
 
 rm -f ${decoded_vin_stdout} ${decoded_vin_stderr}
 	
-if ${_error_}
-then
-    exit 1
-else
-    exit 0
-fi
+exit 0
