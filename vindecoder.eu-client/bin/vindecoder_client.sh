@@ -103,7 +103,7 @@ get_vin_data_from_vin_decoder_eu ()
     exit_code=-1
     if [[ -f "${_vin_json_file_}" ]]
     then
-	cat "${_vin_json_file_}" | jq -c '."decode"|.'
+	cat "${_vin_json_file_}" | jq -r '.decode'
 	exit_code=0
     else
 	exit_code=1
