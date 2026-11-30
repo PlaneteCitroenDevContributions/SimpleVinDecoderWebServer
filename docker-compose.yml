@@ -18,6 +18,11 @@ services:
          - VINDECODER_EU_CACHE_DIR=/var/vindecoder.eu/cache
       networks:
          - internal_services
+      logging: &logging_shared_config
+         driver: json-file
+         options:
+             max-size: 100m
+             max-file: "3"
 
    setup-simple-vindecoder-server:
       image: alpine
